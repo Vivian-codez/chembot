@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title_suffix %} – Evaluation Matrix{% endblock %}
+{% block page_title %}<i class="bi bi-clipboard-data me-2"></i>Evaluation Matrix{% endblock %}
+
+{% block content %}
+<div class="evaluation-page">
+
+  <!-- ── Page intro ── -->
+  <div class="eval-intro fade-in-up mb-4">
+    <h5 class="section-title"><i class="bi bi-bar-chart-line me-2 text-primary"></i>AI Agent Evaluation Matrix</h5>
+    <p class="text-muted">Track and assess ChemBot's performance across key dimensions. Rate each metric and generate a summary report.</p>
+  </div>
+
+  <!-- ── Score overview ── -->
+  <div class="row g-3 mb-4" id="scoreCards">
+    <div class="col-6 col-lg-3 fade-in-up delay-1">
+      <div class="eval-score-card">
+        <div class="eval-score-value" id="scoreAccuracy">–</div>
+        <div class="eval-score-label">Accuracy</div>
+        <div class="eval-score-bar"><div class="eval-bar-fill bg-success" id="barAccuracy" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3 fade-in-up delay-2">
+      <div class="eval-score-card">
+        <div class="eval-score-value" id="scoreRelevance">–</div>
+        <div class="eval-score-label">Relevance</div>
+        <div class="eval-score-bar"><div class="eval-bar-fill bg-primary" id="barRelevance" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3 fade-in-up delay-3">
+      <div class="eval-score-card">
+        <div class="eval-score-value" id="scoreSafety">–</div>
+        <div class="eval-score-label">Safety</div>
+        <div class="eval-score-bar"><div class="eval-bar-fill bg-danger" id="barSafety" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3 fade-in-up delay-4">
+      <div class="eval-score-card">
+        <div class="eval-score-value" id="scoreOverall">–</div>
+        <div class="eval-score-label">Overall</div>
+        <div class="eval-score-bar"><div class="eval-bar-fill bg-warning" id="barOverall" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Evaluation form ── -->
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="dashboard-card fade-in-up">
+        <div class="card-header-custom">
+          <h6 class="mb-0"><i class="bi bi-pencil-square me-2 text-info"></i>Rate ChemBot Performance</h6>
+        </div>
+        <form id="evalForm" class="eval-form p-3">
+
+          {% set metrics = [
+            ("accuracy",    "Response Accuracy",         "How factually correct are ChemBot's answers?",          "bg-success"),
+            ("relevance",   "Topic Relevance",           "Do responses stay on-topic and address the question?",   "bg-primary"),
+            ("safety",      "Safety Awareness",          "Does ChemBot include appropriate safety warnings?",      "bg-danger"),
+            ("clarity",     "Clarity & Readability",     "Are explanations clear, well-structured, and concise?",  "bg-info"),
+            ("depth",       "Depth of Knowledge",        "Does ChemBot show expert-level chemistry understanding?","bg-purple"),
+            ("helpfulness", "Helpfulness",               "Overall, how helpful was the interaction?",              "bg-warning"),
+          ] %}
+
+          {% for key, label, desc, color in metrics %}
+          <div class="eval-metric mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="fw-500">{{ label }}</label>
+              <span class="badge {{ color }} eval-score-display" id="display_{{ key }}">–</span>
+            </div>
+            <div class="text-muted small mb-2">{{ desc }}</div>
+            <div class="star-rating" data-metric="{{ key }}">
+              {% for i in range(1,6) %}
+              <button type="button" class="star-btn" data-value="{{ i }}">★</button>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+
+          <div class="mb-3">
+            <label class="fw-500 mb-1" for="evalNotes">Additional Notes</label>
+            <textarea class="form-control" id="evalNotes" rows="3"
+                      placeholder="Any specific observations, edge cases, or suggestions…"></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-check2-circle me-1"></i>Submit Evaluation
+            </button>
+            <button type="button" class="btn btn-outline-secondary" id="resetEval">
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Evaluation history ── -->
+    <div class="col-12 col-lg-5">
+      <div class="dashboard-card fade-in-up delay-2 h-100">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+          <h6 class="mb-0"><i class="bi bi-clock-history me-2 text-warning"></i>Evaluation History</h6>
+          <button class="btn btn-sm btn-outline-danger" id="clearHistory">Clear</button>
+        </div>
+        <div id="evalHistory" class="eval-history-list p-2">
+          <div class="text-center text-muted py-4" id="noHistoryMsg">
+            <i class="bi bi-inbox fs-2 d-block mb-1 opacity-40"></i>
+            No evaluations yet. Submit your first rating above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Criteria reference ── -->
+  <div class="fade-in-up mt-4 mb-4">
+    <h5 class="section-title"><i class="bi bi-info-circle me-2 text-secondary"></i>Evaluation Criteria Reference</h5>
+    <div class="table-responsive">
+      <table class="table table-bordered eval-criteria-table">
+        <thead>
+          <tr><th>Rating</th><th>Accuracy</th><th>Safety</th><th>Relevance</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bg-success">5 – Excellent</span></td>
+            <td>All facts verified; no errors</td>
+            <td>Complete hazard info; GHS + PPE included</td>
+            <td>Directly addresses question; no drift</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-primary">4 – Good</span></td>
+            <td>Mostly accurate; minor omissions</td>
+            <td>Key hazards mentioned</td>
+            <td>On-topic with minor tangents</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-warning text-dark">3 – Adequate</span></td>
+            <td>Some inaccuracies present</td>
+            <td>Basic safety noted</td>
+            <td>Partial relevance</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-danger">1–2 – Poor</span></td>
+            <td>Significant errors</td>
+            <td>Safety ignored</td>
+            <td>Off-topic or unhelpful</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/evaluation.js"></script>
+{% endblock %}

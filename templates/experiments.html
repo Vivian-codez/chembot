@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title_suffix %} – Experiments{% endblock %}
+{% block page_title %}<i class="bi bi-flask me-2"></i>Experiments{% endblock %}
+
+{% block content %}
+<div class="experiments-page">
+
+  <!-- ── Filter bar ── -->
+  <div class="filter-bar fade-in-up mb-4">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="text-muted small me-2">Filter:</span>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Analytical Chemistry">Analytical</button>
+      <button class="filter-btn" data-filter="Organic Chemistry">Organic</button>
+      <button class="filter-btn" data-filter="Inorganic Chemistry">Inorganic</button>
+      <button class="filter-btn" data-filter="Physical Chemistry">Physical</button>
+      <button class="filter-btn" data-filter="Biochemistry">Biochemistry</button>
+    </div>
+    <div class="d-flex gap-2 align-items-center mt-2 mt-sm-0">
+      <input class="form-control form-control-sm search-input" id="expSearch"
+             type="text" placeholder="🔍  Search experiments…" style="max-width:220px" />
+    </div>
+  </div>
+
+  <!-- ── Experiment cards ── -->
+  <div class="row g-4" id="experimentGrid">
+    {% for exp in experiments %}
+    <div class="col-12 col-md-6 col-xl-4 exp-card-wrapper fade-in-up"
+         data-category="{{ exp.category }}"
+         data-title="{{ exp.title|lower }}">
+      <div class="exp-card h-100">
+        <div class="exp-card-header cat-{{ exp.category|lower|replace(' ', '-') }}">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="exp-category-badge">{{ exp.category }}</span>
+            <div class="d-flex gap-1">
+              {% for h in exp.hazards %}
+                <span class="hazard-chip">{{ h }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <h5 class="exp-title mt-2">{{ exp.title }}</h5>
+          <div class="exp-meta">
+            <span><i class="bi bi-clock me-1"></i>{{ exp.duration }}</span>
+            <span class="exp-difficulty diff-{{ exp.difficulty|lower }}">{{ exp.difficulty }}</span>
+          </div>
+        </div>
+
+        <div class="exp-card-body">
+          <p class="exp-description">{{ exp.description }}</p>
+
+          <!-- Chemicals -->
+          <div class="exp-section">
+            <div class="exp-section-title"><i class="bi bi-droplet-fill text-primary me-1"></i>Chemicals</div>
+            <div class="chem-list">
+              {% for c in exp.chemicals %}
+                <span class="chem-chip">{{ c }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Steps (collapsible) -->
+          <div class="exp-section mt-2">
+            <button class="btn btn-sm w-100 btn-outline-secondary d-flex justify-content-between align-items-center"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#steps{{ exp.id }}">
+              <span><i class="bi bi-list-ol me-1"></i>Procedure</span>
+              <i class="bi bi-chevron-down toggle-icon"></i>
+            </button>
+            <div class="collapse" id="steps{{ exp.id }}">
+              <ol class="steps-list mt-2">
+                {% for step in exp.steps %}
+                  <li>{{ step }}</li>
+                {% endfor %}
+              </ol>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div class="exp-result mt-2">
+            <i class="bi bi-check-circle-fill text-success me-1"></i>
+            <span class="small">{{ exp.result }}</span>
+          </div>
+        </div>
+
+        <div class="exp-card-footer">
+          <button class="btn btn-sm btn-primary w-100 ask-chembot-btn"
+                  data-exp="{{ exp.title }}">
+            <i class="bi bi-chat-dots me-1"></i>Ask ChemBot about this
+          </button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- No results message -->
+  <div id="noResults" class="text-center text-muted py-5 d-none">
+    <i class="bi bi-search fs-1 mb-2 d-block opacity-50"></i>
+    No experiments match your search.
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ── Filter logic ──
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards      = document.querySelectorAll('.exp-card-wrapper');
+const search     = document.getElementById('expSearch');
+const noResults  = document.getElementById('noResults');
+
+function applyFilter() {
+  const active = document.querySelector('.filter-btn.active').dataset.filter;
+  const query  = search.value.toLowerCase();
+  let visible  = 0;
+  cards.forEach(card => {
+    const catOk   = active === 'all' || card.dataset.category === active;
+    const titleOk = card.dataset.title.includes(query);
+    const show    = catOk && titleOk;
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  noResults.classList.toggle('d-none', visible > 0);
+}
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter();
+  });
+});
+search.addEventListener('input', applyFilter);
+
+// ── Ask ChemBot ──
+document.querySelectorAll('.ask-chembot-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const exp = btn.dataset.exp;
+    localStorage.setItem('chembot_prefill', `Tell me more about the "${exp}" experiment.`);
+    window.location.href = '/chat';
+  });
+});
+</script>
+{% endblock %}

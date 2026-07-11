@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title_suffix %} – Safety Hazards{% endblock %}
+{% block page_title %}<i class="bi bi-shield-exclamation me-2"></i>Safety Guidelines{% endblock %}
+
+{% block content %}
+<div class="safety-page">
+
+  <!-- ── Emergency banner ── -->
+  <div class="emergency-banner fade-in-up mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="emergency-icon">🚨</div>
+      <div>
+        <div class="fw-700 fs-5">In Case of Emergency</div>
+        <div class="text-muted">Call <strong>911</strong> · Activate fire alarm · Evacuate calmly · Report to supervisor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GHS Pictograms ── -->
+  <div class="fade-in-up mb-4">
+    <h5 class="section-title"><i class="bi bi-exclamation-diamond me-2 text-warning"></i>GHS Hazard Pictograms</h5>
+    <div class="ghs-grid">
+      <div class="ghs-card"><div class="ghs-icon">🔥</div><div class="ghs-label">Flammable</div></div>
+      <div class="ghs-card"><div class="ghs-icon">💀</div><div class="ghs-label">Toxic</div></div>
+      <div class="ghs-card"><div class="ghs-icon">⚡</div><div class="ghs-label">Oxidiser</div></div>
+      <div class="ghs-card"><div class="ghs-icon">🧪</div><div class="ghs-label">Corrosive</div></div>
+      <div class="ghs-card"><div class="ghs-icon">⚠️</div><div class="ghs-label">Irritant</div></div>
+      <div class="ghs-card"><div class="ghs-icon">♻️</div><div class="ghs-label">Environ. Hazard</div></div>
+      <div class="ghs-card"><div class="ghs-icon">💨</div><div class="ghs-label">Gas Under Pressure</div></div>
+      <div class="ghs-card"><div class="ghs-icon">☢️</div><div class="ghs-label">Radioactive</div></div>
+    </div>
+  </div>
+
+  <!-- ── Safety rules grid ── -->
+  <h5 class="section-title fade-in-up"><i class="bi bi-shield-check me-2 text-success"></i>Laboratory Safety Rules</h5>
+  <div class="row g-3 mb-4" id="safetyRulesGrid">
+    {% for item in safety_data %}
+    <div class="col-12 col-md-6 fade-in-up">
+      <div class="safety-card level-{{ item.level }}">
+        <div class="safety-card-icon">{{ item.icon }}</div>
+        <div class="safety-card-content">
+          <div class="safety-card-category">{{ item.category }}</div>
+          <div class="safety-card-rule">{{ item.rule }}</div>
+        </div>
+        <div class="safety-level-badge badge-{{ item.level }}">
+          {{ item.level|upper }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ── PPE Checklist ── -->
+  <div class="fade-in-up mb-4">
+    <h5 class="section-title"><i class="bi bi-check2-square me-2 text-info"></i>PPE Pre-Lab Checklist</h5>
+    <div class="ppe-checklist">
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>🥽 Safety goggles / face shield</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>🧥 Lab coat (fully fastened)</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>🧤 Nitrile gloves (check for tears)</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>👟 Closed-toe shoes (no sandals)</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>💇 Hair tied back if longer than shoulder</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>📋 SDS reviewed for all chemicals in use</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>🚿 Know location of eyewash & safety shower</span></label>
+      <label class="ppe-item"><input type="checkbox" class="form-check-input me-2" /><span>🧯 Fire extinguisher location confirmed</span></label>
+    </div>
+    <button class="btn btn-sm btn-outline-secondary mt-3" id="resetChecklist">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Checklist
+    </button>
+  </div>
+
+  <!-- ── Chemical compatibility table ── -->
+  <div class="fade-in-up mb-4">
+    <h5 class="section-title"><i class="bi bi-table me-2 text-danger"></i>Chemical Incompatibility Reference</h5>
+    <div class="table-responsive">
+      <table class="table table-bordered compat-table">
+        <thead>
+          <tr>
+            <th>Chemical</th>
+            <th>Incompatible With</th>
+            <th>Hazard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Concentrated H₂SO₄</td><td>Water, oxidisers, bases</td><td class="text-danger">Violent exothermic reaction, spattering</td></tr>
+          <tr><td>NaOH</td><td>Acids, Al, Zn metals</td><td class="text-warning">Exothermic, H₂ gas generation</td></tr>
+          <tr><td>HCl</td><td>Oxidising agents, bases</td><td class="text-warning">Toxic Cl₂ gas possible</td></tr>
+          <tr><td>KMnO₄</td><td>Glycerol, acetone, H₂SO₄</td><td class="text-danger">Fire and explosion risk</td></tr>
+          <tr><td>Acetone</td><td>Chloroform + NaOH</td><td class="text-danger">Toxic chloroacetone formed</td></tr>
+          <tr><td>Hydrogen Peroxide (30%)</td><td>Organics, metals, reducing agents</td><td class="text-danger">Explosive decomposition</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Ask ChemBot about safety ── -->
+  <div class="fade-in-up mb-4 text-center">
+    <div class="safety-cta">
+      <i class="bi bi-chat-dots fs-2 text-primary mb-2 d-block"></i>
+      <h6>Have a safety question?</h6>
+      <p class="text-muted small">Ask ChemBot for instant AI-powered safety guidance on any chemical or procedure.</p>
+      <a href="/chat" class="btn btn-primary"><i class="bi bi-chat-dots me-2"></i>Ask ChemBot</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// PPE checklist persistence
+const boxes = document.querySelectorAll('.ppe-item input');
+boxes.forEach((box, i) => {
+  box.checked = localStorage.getItem(`ppe_${i}`) === '1';
+  box.addEventListener('change', () => localStorage.setItem(`ppe_${i}`, box.checked ? '1' : '0'));
+});
+document.getElementById('resetChecklist').addEventListener('click', () => {
+  boxes.forEach((box, i) => { box.checked = false; localStorage.removeItem(`ppe_${i}`); });
+});
+</script>
+{% endblock %}

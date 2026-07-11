@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title_suffix %} – Dashboard{% endblock %}
+{% block page_title %}<i class="bi bi-speedometer2 me-2"></i>Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-page">
+
+  <!-- ── Welcome banner ── -->
+  <div class="welcome-banner fade-in-up">
+    <div class="welcome-content">
+      <h1 class="welcome-title">Welcome to <span class="accent">ChemBot</span> ⚗️</h1>
+      <p class="welcome-sub">Your AI-powered chemistry laboratory assistant, built on IBM WatsonX Granite.</p>
+      <a href="/chat" class="btn btn-primary btn-lg gap-2">
+        <i class="bi bi-chat-dots"></i> Start Chatting
+      </a>
+    </div>
+    <div class="welcome-illustration d-none d-lg-flex">
+      <div class="molecule-animation">
+        <div class="atom atom-c">C</div>
+        <div class="atom atom-h">H</div>
+        <div class="atom atom-o">O</div>
+        <div class="bond bond-1"></div>
+        <div class="bond bond-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Stats cards ── -->
+  <div class="row g-3 mt-1">
+    <div class="col-6 col-lg-3">
+      <div class="stat-card fade-in-up delay-1">
+        <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-flask"></i></div>
+        <div class="stat-info">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Experiments</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card fade-in-up delay-2">
+        <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-shield-exclamation"></i></div>
+        <div class="stat-info">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Safety Rules</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card fade-in-up delay-3">
+        <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-cpu"></i></div>
+        <div class="stat-info">
+          <div class="stat-value">Granite</div>
+          <div class="stat-label">AI Model</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="stat-card fade-in-up delay-4">
+        <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-chat-dots"></i></div>
+        <div class="stat-info">
+          <div class="stat-value" id="dashMsgCount">0</div>
+          <div class="stat-label">Messages Sent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Quick actions ── -->
+  <div class="row g-3 mt-1">
+    <div class="col-12">
+      <h5 class="section-title"><i class="bi bi-lightning-charge me-2 text-warning"></i>Quick Actions</h5>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+      <a href="/chat" class="quick-action-card fade-in-up">
+        <div class="qa-icon text-primary"><i class="bi bi-chat-dots-fill"></i></div>
+        <div class="qa-info">
+          <div class="qa-title">Ask ChemBot</div>
+          <div class="qa-desc">Chat with AI about any chemistry topic</div>
+        </div>
+        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+      </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+      <a href="/experiments" class="quick-action-card fade-in-up delay-1">
+        <div class="qa-icon text-success"><i class="bi bi-flask-fill"></i></div>
+        <div class="qa-info">
+          <div class="qa-title">Browse Experiments</div>
+          <div class="qa-desc">View 5 pre-designed lab experiments</div>
+        </div>
+        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+      </a>
+    </div>
+    <div class="col-12 col-sm-6 col-lg-4">
+      <a href="/safety" class="quick-action-card fade-in-up delay-2">
+        <div class="qa-icon text-danger"><i class="bi bi-shield-fill-exclamation"></i></div>
+        <div class="qa-info">
+          <div class="qa-title">Safety Guidelines</div>
+          <div class="qa-desc">Lab safety rules & hazard information</div>
+        </div>
+        <i class="bi bi-chevron-right ms-auto text-muted"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Experiment preview + Safety preview ── -->
+  <div class="row g-3 mt-1">
+    <!-- Recent experiments -->
+    <div class="col-12 col-lg-6">
+      <div class="dashboard-card fade-in-up">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+          <h6 class="mb-0"><i class="bi bi-flask me-2 text-success"></i>Latest Experiments</h6>
+          <a href="/experiments" class="btn btn-sm btn-outline-secondary">View all</a>
+        </div>
+        <div class="exp-list">
+          <a href="/experiments" class="exp-list-item">
+            <span class="exp-cat-dot cat-analytical"></span>
+            <div class="exp-li-info">
+              <div class="fw-500">Acid-Base Titration</div>
+              <div class="text-muted small">Analytical Chemistry · 45 min</div>
+            </div>
+            <span class="badge bg-success-subtle text-success">Beginner</span>
+          </a>
+          <a href="/experiments" class="exp-list-item">
+            <span class="exp-cat-dot cat-organic"></span>
+            <div class="exp-li-info">
+              <div class="fw-500">Synthesis of Aspirin</div>
+              <div class="text-muted small">Organic Chemistry · 90 min</div>
+            </div>
+            <span class="badge bg-warning-subtle text-warning">Intermediate</span>
+          </a>
+          <a href="/experiments" class="exp-list-item">
+            <span class="exp-cat-dot cat-inorganic"></span>
+            <div class="exp-li-info">
+              <div class="fw-500">Flame Test – Metal Ions</div>
+              <div class="text-muted small">Inorganic Chemistry · 30 min</div>
+            </div>
+            <span class="badge bg-success-subtle text-success">Beginner</span>
+          </a>
+          <a href="/experiments" class="exp-list-item">
+            <span class="exp-cat-dot cat-physical"></span>
+            <div class="exp-li-info">
+              <div class="fw-500">Electrochemical Cell</div>
+              <div class="text-muted small">Physical Chemistry · 60 min</div>
+            </div>
+            <span class="badge bg-warning-subtle text-warning">Intermediate</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety rules preview -->
+    <div class="col-12 col-lg-6">
+      <div class="dashboard-card fade-in-up delay-1">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+          <h6 class="mb-0"><i class="bi bi-shield-exclamation me-2 text-danger"></i>Key Safety Rules</h6>
+          <a href="/safety" class="btn btn-sm btn-outline-secondary">View all</a>
+        </div>
+        <div class="safety-preview-list">
+          <div class="safety-preview-item danger">
+            <span class="safety-emoji">🔥</span>
+            <span>Never heat a closed container. Use fume hood for volatile flammables.</span>
+          </div>
+          <div class="safety-preview-item danger">
+            <span class="safety-emoji">☠️</span>
+            <span>Treat every unknown compound as toxic. Wear PPE at all times.</span>
+          </div>
+          <div class="safety-preview-item warning">
+            <span class="safety-emoji">⚗️</span>
+            <span>Add acid to water — never water to acid.</span>
+          </div>
+          <div class="safety-preview-item info">
+            <span class="safety-emoji">👁️</span>
+            <span>Safety goggles must be worn at all times in the lab.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WatsonX status ── -->
+  <div class="row g-3 mt-1 mb-4">
+    <div class="col-12">
+      <div class="watsonx-status-card fade-in-up" id="wxStatusCard">
+        <div class="d-flex align-items-center gap-3">
+          <div class="wx-icon">
+            <i class="bi bi-cpu-fill fs-3"></i>
+          </div>
+          <div class="flex-grow-1">
+            <div class="fw-600">IBM WatsonX AI Status</div>
+            <div class="text-muted small" id="wxStatusText">Checking connection…</div>
+          </div>
+          <div id="wxStatusBadge" class="badge bg-secondary">Checking</div>
+        </div>
+        <div class="mt-3 pt-3 border-top small text-muted" id="wxDemoAlert" style="display:none">
+          ⚠️ <strong>Demo Mode:</strong> Add <code>WATSONX_API_KEY</code> and <code>WATSONX_PROJECT_ID</code> to your <code>.env</code> file and restart the server to enable full AI capabilities.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Update dashboard stats from session/API
+fetch('/api/status')
+  .then(r => r.json())
+  .then(d => {
+    const badge  = document.getElementById('wxStatusBadge');
+    const text   = document.getElementById('wxStatusText');
+    const demo   = document.getElementById('wxDemoAlert');
+    const card   = document.getElementById('wxStatusCard');
+    if (d.configured) {
+      badge.textContent = 'Connected';
+      badge.className = 'badge bg-success';
+      text.textContent = `Model: ${d.model} · Ready`;
+      card.classList.add('status-connected');
+    } else {
+      badge.textContent = 'Demo Mode';
+      badge.className = 'badge bg-warning text-dark';
+      text.textContent = 'WatsonX credentials not yet configured.';
+      demo.style.display = 'block';
+      card.classList.add('status-demo');
+    }
+  })
+  .catch(() => {
+    document.getElementById('wxStatusBadge').textContent = 'Offline';
+    document.getElementById('wxStatusBadge').className = 'badge bg-danger';
+  });
+
+// Message counter from localStorage
+const cnt = parseInt(localStorage.getItem('chembot_msg_count') || '0');
+document.getElementById('dashMsgCount').textContent = cnt;
+</script>
+{% endblock %}
