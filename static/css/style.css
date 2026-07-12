@@ -17,7 +17,7 @@
   --border-color:  #2d3045;
   --text-primary:  #e8eaf0;
   --text-muted:    #8891a8;
-  --accent:        #4f80ff;
+  --accent:        #4277fa;
   --accent-glow:   rgba(79, 128, 255, 0.15);
   --danger:        #ff4d6d;
   --warning:       #ffc43d;
@@ -932,8 +932,18 @@ body {
   overflow-x: auto;
   margin: 8px 0;
 }
-.message-bubble ul, .message-bubble ol {
+.message-bubble ul {
   padding-left: 20px;
   margin: 6px 0;
+  list-style-type: disc;
+}
+.message-bubble ol {
+  padding-left: 20px;
+  margin: 6px 0;
+  list-style-type: decimal;
+  counter-reset: list-item;
+}
+.message-bubble ol li {
+  counter-increment: list-item;
 }
 .message-bubble strong { color: var(--text-primary); }
